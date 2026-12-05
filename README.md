@@ -11,6 +11,22 @@ This repository documents my progress as I learn JavaScript fundamentals through
 - Created an interactive calculator and a student management system.
 - Practiced combining HTML, CSS, and JavaScript in browser-based projects.
 
+**Day 4**– DOM Fundamentals
+
+- DOM selection methods
+
+- Changing HTML content
+
+- Changing CSS styles
+
+- Creating and removing elements
+
+- DOM attributes
+
+- DOM traversal
+
+**Status:** Topics listed and ready for practical study.
+
 ## Topics Covered
 
 - Variables and arrays
