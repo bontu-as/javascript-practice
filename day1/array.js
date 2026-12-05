@@ -14,7 +14,7 @@ console.log("After adding a course:", courses);
 
 courses.splice(courses.indexOf("Database"), 1);
 
-console.log("After removing Database:", courses);
+console.log("After removing a course:", courses);
 
 console.log("Total courses:", courses.length);
 
