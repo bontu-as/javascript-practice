@@ -46,3 +46,22 @@ firstMessage.innerHTML = "<b>Learning DOM!</b>";
 // Change second paragraph
 messages[1].textContent = "JavaScript is interesting!";
 
+
+// ==================================
+// 3. CHANGING CSS
+// ==================================
+
+// Change heading color
+heading.style.color = "brown";
+
+// Change background color
+heading.style.backgroundColor = "black";
+
+// Change font size
+heading.style.fontSize = "40px";
+
+// Change text alignment
+heading.style.textAlign = "center";
+
+
+// ==================================
