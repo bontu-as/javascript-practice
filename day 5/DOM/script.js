@@ -115,35 +115,66 @@ cssBtn.addEventListener("click", function() {
 
 
 //  dom traversal 
-let studentList = document.getElementById("studentList");
 
-
-let student = document.querySelector(".student");
-let parent = student.parentElement;
-
-let parentBtn = document.getElementById("parentBtn");
- parentBtn.addEventListener("click", function() {
-    console.log(parent.parentElement.textContent);
-});
-
-let firstBtn = document.getElementById("firstBtn");
-firstBtn.addEventListener("click", function() {
-    console.log(studentList.firstElementChild.textContent);
-});
-
-let lastBtn = document.getElementById("lastBtn");
-lastBtn.addEventListener("click", function() {
-    console.log(studentList.lastElementChild.textContent);
-});
-let nextBtn = document.getElementById("nextBtn");
-nextBtn.addEventListener("click", function() {
-    console.log(studentList.nextElementSibling.textContent);
-});
-let previousBtn = document.getElementById("previousBtn");
-previousBtn.addEventListener("click", function() {
-    console.log(studentList.previousElementSibling.textContent);
-});
 // console .log(studentList.children[1].textContent);
 // console.log(studentList.firstElementChild.textContent);
 // console.log(studentList.nextElementSibling.textContent);
 // console.log(studentList.previousElementSibling.textContent);
+
+
+
+
+ // DOM Traversal
+
+let studentList = document.getElementById("studentList");
+let result = document.getElementById("result");
+
+// Select the first student
+let student = studentList.querySelector(".student");
+
+// Parent button
+let parentBtn = document.getElementById("parentBtn");
+
+parentBtn.addEventListener("click", function() {
+    result.textContent = "Parent: " + student.parentElement.tagName;
+});
+
+// First student button
+let firstBtn = document.getElementById("firstBtn");
+
+firstBtn.addEventListener("click", function() {
+    result.textContent = "First Student: " + studentList.querySelector(".student").textContent;
+});
+
+// Last student button
+let lastBtn = document.getElementById("lastBtn");
+
+lastBtn.addEventListener("click", function() {
+    result.textContent = "Last Student: " + studentList.lastElementChild.textContent;
+});
+
+// Next student button
+let nextBtn = document.getElementById("nextBtn");
+
+nextBtn.addEventListener("click", function() {
+    let nextStudent = student.nextElementSibling;
+
+    if (nextStudent) {
+        result.textContent = "Next Student: " + nextStudent.textContent;
+    } else {
+        result.textContent = "There is no next student.";
+    }
+});
+
+// Previous student button
+let previousBtn = document.getElementById("previousBtn");
+
+previousBtn.addEventListener("click", function() {
+    let previousStudent = student.previousElementSibling;
+
+    if (previousStudent && previousStudent.classList.contains("student")) {
+        result.textContent = "Previous Student: " + previousStudent.textContent;
+    } else {
+        result.textContent = "There is no previous student.";
+    }
+});
