@@ -65,3 +65,29 @@ heading.style.textAlign = "center";
 
 
 // ==================================
+// Select HTML elements
+let heading = document.getElementById("heading");
+let paragraphs = document.getElementsByClassName("message");
+
+let changeBtn = document.getElementById("changeBtn");
+let cssBtn = document.getElementById("cssBtn");
+let resetBtn = document.getElementById("resetBtn");
+
+// 1. getAttribute()
+console.log(heading.getAttribute("id"));
+console.log(paragraphs[0].getAttribute("class"));
+
+// 2. setAttribute()
+changeBtn.addEventListener("click", function() {
+    heading.setAttribute("title", "This is the main heading");
+});
+
+// 3. hasAttribute()
+cssBtn.addEventListener("click", function() {
+    console.log(heading.hasAttribute("title"));
+});
+
+// 4. removeAttribute()
+resetBtn.addEventListener("click", function() {
+    heading.removeAttribute("title");
+});
