@@ -26,6 +26,8 @@ This repository documents my progress as I learn JavaScript fundamentals through
 - DOM traversal
 
 **Status:** Topics listed and ready for practical study.
+**Day 5:** rechecking all concepts with projects
+
 
 ## Topics Covered
 
