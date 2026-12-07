@@ -66,7 +66,6 @@ heading.style.textAlign = "center";
 
 // ==================================
 // Select HTML elements
-let heading = document.getElementById("heading");
 let paragraphs = document.getElementsByClassName("message");
 
 let changeBtn = document.getElementById("changeBtn");
@@ -90,4 +89,26 @@ cssBtn.addEventListener("click", function() {
 // 4. removeAttribute()
 resetBtn.addEventListener("click", function() {
     heading.removeAttribute("title");
+});
+
+changeBtn.addEventListener("click", function() {
+
+    changeBtn.setAttribute("title", "Content changed!");
+
+    console.log(changeBtn.getAttribute("title"));
+
+});
+
+cssBtn.addEventListener("click", function() {
+
+    if (cssBtn.hasAttribute("disabled")) {
+
+        cssBtn.removeAttribute("disabled");
+
+    } else {
+
+        cssBtn.setAttribute("disabled", "");
+
+    }
+
 });
