@@ -112,3 +112,38 @@ cssBtn.addEventListener("click", function() {
     }
 
 });
+
+
+//  dom traversal 
+let studentList = document.getElementById("studentList");
+
+
+let student = document.querySelector(".student");
+let parent = student.parentElement;
+
+let parentBtn = document.getElementById("parentBtn");
+ parentBtn.addEventListener("click", function() {
+    console.log(parent.parentElement.textContent);
+});
+
+let firstBtn = document.getElementById("firstBtn");
+firstBtn.addEventListener("click", function() {
+    console.log(studentList.firstElementChild.textContent);
+});
+
+let lastBtn = document.getElementById("lastBtn");
+lastBtn.addEventListener("click", function() {
+    console.log(studentList.lastElementChild.textContent);
+});
+let nextBtn = document.getElementById("nextBtn");
+nextBtn.addEventListener("click", function() {
+    console.log(studentList.nextElementSibling.textContent);
+});
+let previousBtn = document.getElementById("previousBtn");
+previousBtn.addEventListener("click", function() {
+    console.log(studentList.previousElementSibling.textContent);
+});
+// console .log(studentList.children[1].textContent);
+// console.log(studentList.firstElementChild.textContent);
+// console.log(studentList.nextElementSibling.textContent);
+// console.log(studentList.previousElementSibling.textContent);
