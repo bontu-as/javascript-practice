@@ -72,6 +72,27 @@ let changeBtn = document.getElementById("changeBtn");
 let cssBtn = document.getElementById("cssBtn");
 let resetBtn = document.getElementById("resetBtn");
 
+
+changeBtn.addEventListener("click", function() {
+
+    paragraphs[0].textContent = "Content changed!";
+    paragraphs[0].style.color = "blue";
+    paragraphs[0].style.fontSize = "20px";}
+);
+
+cssBtn.addEventListener("click", function() {
+    paragraphs[1].style.backgroundColor = "pink";
+paragraphs[1].style.fontWeight = "bold";
+});
+
+resetBtn.addEventListener("click", function() {
+    paragraphs[0].textContent = "This is the first paragraph.";
+    paragraphs[0].style.color = "black";
+    paragraphs[0].style.fontSize = "16px";
+});
+
+
+
 // 1. getAttribute()
 console.log(heading.getAttribute("id"));
 console.log(paragraphs[0].getAttribute("class"));
