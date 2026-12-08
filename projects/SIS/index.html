@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>student information system</title>
+
+</head>
+<body>
+    <h1>student</h1>
+    <h3>student information management  system</h3>
+
+<h2>student management</h2>
+ <button id="addStudentBtn">Add Student</button>
+ <div> 
+    search <input type="text" placeholder="Name,ID,Email">
+    department <select name="department" id="department">
+        <option value="">All departments</option>
+        <option value="cs">computer science </option>
+        <option value="se">software engineering</option>
+        <option value="it">information science</option>
+        <option value="accounting">accounting</option>
+
+    </select><br>
+
+
+    year <select name="year" id="year">
+        <option value="">All years</option>
+        <option value="1">1st year</option>
+        <option value="2">2nd year</option>
+        <option value="3">3rd year</option>
+        <option value="4">4th year</option>
+</select><br>
+
+        Gender
+        <select name="gender" id="gender">
+            <option value="" >All genders</option>
+            <option value="male">male</option>
+            <option value="female">female</option>
+        </select>
+
+        <table border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Department</th>
+                <th>Year</th>
+                <th>Gender</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody id="studentList">
+            <!-- Student records will appear here -->
+        </tbody>
+    </table>
+
+    <script src="script.js"></script>
+
+ </div>
+</body>
+</html>
