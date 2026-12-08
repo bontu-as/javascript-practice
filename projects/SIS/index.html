@@ -56,6 +56,69 @@
         </tbody>
     </table>
 
+
+
+<!-- Add Student Modal -->
+<div id="studentModal" class="modal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h2>Add New Student</h2>
+            <button id="closeModalBtn" type="button">X</button>
+        </div>
+
+        <form id="studentForm">
+
+            <!-- Student ID -->
+            <label for="studentId">Student ID</label>
+            <input type="text" id="studentId" placeholder="Enter student ID" required>
+
+            <!-- Full Name -->
+            <label for="studentName">Full Name</label>
+            <input type="text" id="studentName" placeholder="Enter full name" required>
+
+            <!-- Email -->
+            <label for="studentEmail">Email</label>
+            <input type="email" id="studentEmail" placeholder="Enter email" required>
+
+            <!-- Gender -->
+            <label for="studentGender">Gender</label>
+            <select id="studentGender" required>
+                <option value="">Select gender</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+            </select>
+
+            <!-- Department -->
+            <label for="studentDepartment">Department</label>
+            <select id="studentDepartment" required>
+                <option value="">Select department</option>
+                <option value="cs">Computer Science</option>
+                <option value="se">Software Engineering</option>
+                <option value="it">Information Science</option>
+                <option value="accounting">Accounting</option>
+            </select>
+
+            <!-- Year -->
+            <label for="studentYear">Year</label>
+            <select id="studentYear" required>
+                <option value="">Select year</option>
+                <option value="1">1st Year</option>
+                <option value="2">2nd Year</option>
+                <option value="3">3rd Year</option>
+                <option value="4">4th Year</option>
+            </select>
+
+            <button type="submit">Save Student</button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
     <script src="script.js"></script>
 
  </div>
