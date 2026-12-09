@@ -69,8 +69,17 @@ function displayStudents() {
             <td>${student.department}</td>
             <td>${student.year}</td>
             <td>${student.gender}</td>
-            <td>${student.action}</td>
-        `;
+            <td>${student.email}</td>
+         <td>
+        <button onclick="editStudent('${student.id}')">
+            Edit
+        </button>
+
+        <button onclick="deleteStudent('${student.id}')">
+            Delete
+        </button>
+    </td>
+`;
 
         studentList.appendChild(row);
 
