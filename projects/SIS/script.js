@@ -85,4 +85,14 @@ function displayStudents() {
 
     });
 
+   
+
+}
+ function deleteStudent(id) {
+
+    students = students.filter(function(student) {
+        return student.id !== id;
+    });
+
+    displayStudents();
 }
