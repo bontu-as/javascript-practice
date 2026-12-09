@@ -66,10 +66,10 @@ function displayStudents() {
         row.innerHTML = `
             <td>${student.id}</td>
             <td>${student.name}</td>
-            <td>${student.email}</td>
-            <td>${student.gender}</td>
             <td>${student.department}</td>
             <td>${student.year}</td>
+            <td>${student.gender}</td>
+            <td>${student.action}</td>
         `;
 
         studentList.appendChild(row);
