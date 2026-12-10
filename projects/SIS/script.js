@@ -11,6 +11,7 @@ let students = [];
 
 // 3. Open modal
 addStudentBtn.addEventListener("click", function() {
+     studentForm.reset();
     studentModal.classList.add("active");
 });
 
