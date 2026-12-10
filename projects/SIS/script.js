@@ -96,3 +96,21 @@ function displayStudents() {
 
     displayStudents();
 }
+
+function editStudent(id) {
+    let student = students.find(function(student) {
+        return student.id === id;
+    });
+    if (student) {
+        // Populate form with student data
+        document.getElementById("studentId").value = student.id;
+        document.getElementById("studentName").value = student.name;
+        document.getElementById("studentEmail").value = student.email;
+        document.getElementById("studentGender").value = student.gender;
+        document.getElementById("studentDepartment").value = student.department;
+        document.getElementById("studentYear").value = student.year;
+
+        // Open modal
+        studentModal.classList.add("active");
+    }
+}
