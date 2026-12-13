@@ -265,3 +265,13 @@ tr:hover {
     right: 20px;
 
 }
+#section {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px 24px;
+    padding: 30px;
+    background-color: #fff;
+    border: 1px solid #eee;
+    border-radius: 16px;
+    margin: 20px 0;
+}

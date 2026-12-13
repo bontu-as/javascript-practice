@@ -26,28 +26,37 @@
         </div>
 
         <form id="studentForm">
-
+    <div id="section" border="1">
             <!-- Student ID -->
+             <div class="filter-item">
             <label for="studentId">Student ID</label>
             <input type="text" id="studentId" placeholder="Enter student ID" required>
-
+             </div>
+             <div class="filter-item">
             <!-- Full Name -->
             <label for="studentName">Full Name</label>
             <input type="text" id="studentName" placeholder="Enter full name" required>
-
+             </div>
+             
             <!-- Email -->
-            <label for="studentEmail">Email</label>
+
+            <div class="filter-item">
+                <label for="studentEmail">Email</label>
             <input type="email" id="studentEmail" placeholder="Enter email" required>
+            </div>
 
             <!-- Gender -->
+             <div class="filter-item">
             <label for="studentGender">Gender</label>
             <select id="studentGender" required>
                 <option value="">Select gender</option>
                 <option value="male">Male</option>
                 <option value="female">Female</option>
             </select>
+             </div>
 
             <!-- Department -->
+             <div class="filter-item">
             <label for="studentDepartment">Department</label>
             <select id="studentDepartment" required>
                 <option value="">Select department</option>
@@ -56,8 +65,10 @@
                 <option value="it">Information Science</option>
                 <option value="accounting">Accounting</option>
             </select>
+             </div>
 
             <!-- Year -->
+             <div class="filter-item">
             <label for="studentYear">Year</label>
             <select id="studentYear" required>
                 <option value="">Select year</option>
@@ -66,7 +77,8 @@
                 <option value="3">3rd Year</option>
                 <option value="4">4th Year</option>
             </select>
-
+    </div>
+    </div>
             <button type="submit">Save Student</button>
 
         </form>
