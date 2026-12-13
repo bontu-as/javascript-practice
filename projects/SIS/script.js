@@ -115,3 +115,17 @@ function editStudent(id) {
         studentModal.classList.add("active");
     }
 }
+
+function displayCurrentDate() {
+    const today = new Date();
+
+    document.getElementById("current-date").textContent =
+        today.toLocaleDateString("en-US", {
+            weekday: "long",
+            year: "numeric",
+            month: "long",
+            day: "numeric"
+        });
+}
+
+displayCurrentDate();
