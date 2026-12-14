@@ -8,19 +8,24 @@ let studentList = document.getElementById("studentList");
 
 // 2. Store student records
 let students = [];
+let isEditing = false;
 
-// 3. Open modal
+
+// 3. Open modal for adding a student
 addStudentBtn.addEventListener("click", function() {
-     studentForm.reset();
+    studentForm.reset();
+    isEditing = false;
     studentModal.classList.add("active");
 });
+
 
 // 4. Close modal
 closeModalBtn.addEventListener("click", function() {
     studentModal.classList.remove("active");
 });
 
-// 5. Add student
+
+// 5. Add or update student
 studentForm.addEventListener("submit", function(event) {
 
     event.preventDefault();
@@ -43,8 +48,33 @@ studentForm.addEventListener("submit", function(event) {
         year: year
     };
 
-    // Add student to array
-    students.push(student);
+    // Check whether adding or editing
+    if (isEditing) {
+
+        let index = students.findIndex(function(s) {
+            return s.id === id;
+        });
+
+        if (index !== -1) {
+            students[index] = student;
+        }
+
+        isEditing = false;
+
+    } else {
+
+        // Check for duplicate student ID
+        let existingStudent = students.find(function(s) {
+            return s.id === id;
+        });
+
+        if (existingStudent) {
+            alert("Student ID already exists!");
+            return;
+        }
+
+        students.push(student);
+    }
 
     // Display students
     displayStudents();
@@ -54,6 +84,7 @@ studentForm.addEventListener("submit", function(event) {
     studentModal.classList.remove("active");
 
 });
+
 
 // 6. Display students in table
 function displayStudents() {
@@ -71,39 +102,49 @@ function displayStudents() {
             <td>${student.year}</td>
             <td>${student.gender}</td>
             <td>${student.email}</td>
-         <td>
-        <button onclick="editStudent('${student.id}')">
-            Edit
-        </button>
+            <td>
+                <button onclick="editStudent('${student.id}')">
+                    Edit
+                </button>
 
-        <button onclick="deleteStudent('${student.id}')">
-            Delete
-        </button>
-    </td>
-`;
+                <button onclick="deleteStudent('${student.id}')">
+                    Delete
+                </button>
+            </td>
+        `;
 
         studentList.appendChild(row);
 
     });
 
-   
-
-}
- function deleteStudent(id) {
-
-    students = students.filter(function(student) {
-        return student.id !== id;
-    });
-
-    displayStudents();
 }
 
+
+// 7. Delete student
+function deleteStudent(id) {
+
+    let confirmDelete = confirm("Are you sure you want to delete this student?");
+
+    if (confirmDelete) {
+
+        students = students.filter(function(student) {
+            return student.id !== id;
+        });
+
+        displayStudents();
+    }
+}
+
+
+// 8. Edit student
 function editStudent(id) {
+
     let student = students.find(function(student) {
         return student.id === id;
     });
+
     if (student) {
-        // Populate form with student data
+
         document.getElementById("studentId").value = student.id;
         document.getElementById("studentName").value = student.name;
         document.getElementById("studentEmail").value = student.email;
@@ -111,12 +152,16 @@ function editStudent(id) {
         document.getElementById("studentDepartment").value = student.department;
         document.getElementById("studentYear").value = student.year;
 
-        // Open modal
+        isEditing = true;
+
         studentModal.classList.add("active");
     }
 }
 
+
+// 9. Display current date
 function displayCurrentDate() {
+
     const today = new Date();
 
     document.getElementById("current-date").textContent =
