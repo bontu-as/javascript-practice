@@ -5,13 +5,14 @@ let studentModal = document.getElementById("studentModal");
 let closeModalBtn = document.getElementById("closeModalBtn");
 let studentForm = document.getElementById("studentForm");
 let studentList = document.getElementById("studentList");
+let searchStudent = document.getElementById("searchStudent");
 
 // 2. Store student records
 let students = [];
 let isEditing = false;
 
 
-// 3. Open modal for adding a student
+// 3. Open modal
 addStudentBtn.addEventListener("click", function() {
     studentForm.reset();
     isEditing = false;
@@ -30,7 +31,6 @@ studentForm.addEventListener("submit", function(event) {
 
     event.preventDefault();
 
-    // Get form values
     let id = document.getElementById("studentId").value.trim();
     let name = document.getElementById("studentName").value.trim();
     let email = document.getElementById("studentEmail").value.trim();
@@ -38,7 +38,6 @@ studentForm.addEventListener("submit", function(event) {
     let department = document.getElementById("studentDepartment").value;
     let year = document.getElementById("studentYear").value;
 
-    // Create student object
     let student = {
         id: id,
         name: name,
@@ -48,7 +47,6 @@ studentForm.addEventListener("submit", function(event) {
         year: year
     };
 
-    // Check whether adding or editing
     if (isEditing) {
 
         let index = students.findIndex(function(s) {
@@ -63,7 +61,6 @@ studentForm.addEventListener("submit", function(event) {
 
     } else {
 
-        // Check for duplicate student ID
         let existingStudent = students.find(function(s) {
             return s.id === id;
         });
@@ -76,22 +73,32 @@ studentForm.addEventListener("submit", function(event) {
         students.push(student);
     }
 
-    // Display students
     displayStudents();
 
-    // Reset form and close modal
     studentForm.reset();
     studentModal.classList.remove("active");
 
 });
 
 
-// 6. Display students in table
+// 6. Display and search students
 function displayStudents() {
 
     studentList.innerHTML = "";
 
-    students.forEach(function(student) {
+    let searchValue = searchStudent.value.toLowerCase().trim();
+
+    let filteredStudents = students.filter(function(student) {
+
+        return (
+            student.id.toLowerCase().includes(searchValue) ||
+            student.name.toLowerCase().includes(searchValue) ||
+            student.email.toLowerCase().includes(searchValue)
+        );
+
+    });
+
+    filteredStudents.forEach(function(student) {
 
         let row = document.createElement("tr");
 
@@ -103,13 +110,8 @@ function displayStudents() {
             <td>${student.gender}</td>
             <td>${student.email}</td>
             <td>
-                <button onclick="editStudent('${student.id}')">
-                    Edit
-                </button>
-
-                <button onclick="deleteStudent('${student.id}')">
-                    Delete
-                </button>
+                <button onclick="editStudent('${student.id}')">Edit</button>
+                <button onclick="deleteStudent('${student.id}')">Delete</button>
             </td>
         `;
 
@@ -120,7 +122,13 @@ function displayStudents() {
 }
 
 
-// 7. Delete student
+// 7. Search while typing
+searchStudent.addEventListener("input", function() {
+    displayStudents();
+});
+
+
+// 8. Delete student
 function deleteStudent(id) {
 
     let confirmDelete = confirm("Are you sure you want to delete this student?");
@@ -136,7 +144,7 @@ function deleteStudent(id) {
 }
 
 
-// 8. Edit student
+// 9. Edit student
 function editStudent(id) {
 
     let student = students.find(function(student) {
@@ -153,13 +161,12 @@ function editStudent(id) {
         document.getElementById("studentYear").value = student.year;
 
         isEditing = true;
-
         studentModal.classList.add("active");
     }
 }
 
 
-// 9. Display current date
+// 10. Display current date
 function displayCurrentDate() {
 
     const today = new Date();
