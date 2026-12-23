@@ -159,3 +159,73 @@ The goal is to practice JavaScript fundamentals by developing a simplified Stude
 ## Goal
 
 Continue practicing JavaScript to build stronger problem-solving skills and create useful, practical applications.
+
+
+
+
+# My JavaScript Learning Journey
+
+My goal is to become confident in JavaScript through consistent learning, problem-solving, and practical projects.
+
+## Learning Progress
+
+### Phase 1: JavaScript Fundamentals
+- [ ] Variables and Data Types
+- [ ] Operators
+- [ ] Conditional Statements
+- [ ] Switch Statements
+- [ ] Loops
+- [ ] Functions
+- [ ] Arrays
+- [ ] Array Methods
+- [ ] Objects
+
+### Phase 2: Intermediate JavaScript
+- [ ] Scope and Closures
+- [ ] Callback Functions
+- [ ] Higher-Order Functions
+- [ ] map()
+- [ ] filter()
+- [ ] reduce()
+- [ ] Destructuring
+- [ ] Spread and Rest Operators
+- [ ] ES6+ Features
+
+### Phase 3: DOM Manipulation
+- [ ] DOM Selection
+- [ ] DOM Manipulation
+- [ ] Event Listeners
+- [ ] Form Handling
+- [ ] Form Validation
+- [ ] Event Delegation
+- [ ] Local Storage
+
+### Phase 4: Asynchronous JavaScript
+- [ ] Callbacks
+- [ ] Promises
+- [ ] Async and Await
+- [ ] Fetch API
+- [ ] JSON
+- [ ] Error Handling
+
+### Phase 5: Professional JavaScript
+- [ ] ES Modules
+- [ ] Debugging
+- [ ] Clean Code
+- [ ] Code Organization
+- [ ] Basic Testing
+- [ ] Git and GitHub Workflow
+
+## Practical Projects
+- [ ] Expense Tracker
+- [ ] Interactive Calculator
+- [ ] Student Management System
+- [ ] Student Information System
+- [ ] API-Based Application
+
+## Completion Criteria
+A topic is completed when:
+- [ ] I understand the concept.
+- [ ] I can explain it in my own words.
+- [ ] I can solve exercises independently.
+- [ ] I have uploaded practical code to GitHub.
