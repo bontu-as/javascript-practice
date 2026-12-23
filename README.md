@@ -177,8 +177,8 @@ My goal is to become confident in JavaScript through consistent learning, proble
 - [x] Loops
 - [x] Functions
 - [x] Arrays
-- [ ] Array Methods
-- [ ] Objects
+- [x] Array Methods
+- [x] Objects
 
 ### Phase 2: Intermediate JavaScript
 - [ ] Scope and Closures
