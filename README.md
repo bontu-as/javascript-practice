@@ -173,10 +173,10 @@ My goal is to become confident in JavaScript through consistent learning, proble
 - [x] Variables and Data Types
 - [x] Operators
 - [x] Conditional Statements
-- [ ] Switch Statements
-- [ ] Loops
-- [ ] Functions
-- [ ] Arrays
+- [x] Switch Statements
+- [x] Loops
+- [x] Functions
+- [x] Arrays
 - [ ] Array Methods
 - [ ] Objects
 
