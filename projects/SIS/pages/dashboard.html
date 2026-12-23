@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard | Student Information Management System</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div>
+    <h1><span>📊</span>Dashboard</h1>
+    <p class="subtitle">Student Information Management System</p>
+  </div>
+  <p id="date"></p>
+</header>
+
+<div class="toolbar">
+  <h2>Dashboard</h2>
+  <button id="reset">Reset Demo Data</button>
+</div>
+
+<section class="stats">
+  <div class="card stat"><span class="icon">👨‍🎓</span><div><p>Total Students</p><strong id="totalStudents"></strong></div></div>
+  <div class="card stat"><span class="icon">📚</span><div><p>Total Courses</p><strong id="totalCourses"></strong></div></div>
+  <div class="card stat"><span class="icon">📝</span><div><p>Registrations</p><strong id="totalRegs"></strong></div></div>
+  <div class="card stat"><span class="icon">💰</span><div><p>Outstanding Fees</p><strong id="fees"></strong></div></div>
+</section>
+
+<section class="panels">
+  <div class="card panel">
+    <h3>Recent Students</h3>
+    <ul id="students"></ul>
+  </div>
+  <div class="card panel">
+    <h3>Academic Overview</h3>
+    <ul>
+      <li>Results Recorded <b id="results"></b></li>
+      <li>Average Mark <b id="average"></b></li>
+      <li>Pass Rate <b id="passRate"></b></li>
+    </ul>
+  </div>
+</section>
+
+<script>
+const demoData = {
+  students: [
+    { id: "ST001", name: "Abebe Kebede" },
+    { id: "ST002", name: "Amina Hassan" },
+    { id: "ST003", name: "Daniel Tadesse" },
+    { id: "ST004", name: "Hana Bekele" }
+  ],
+  courses: 5,
+  registrations: [],
+  results: [],        // marks, e.g. [75, 40, 90]
+  outstandingFees: 0
+};
+let data = structuredClone(demoData);
+
+const set = (id, value) => document.getElementById(id).textContent = value;
+
+function render() {
+  const marks = data.results;
+  const average = marks.length ? marks.reduce((a, b) => a + b, 0) / marks.length : 0;
+  const passRate = marks.length ? marks.filter(m => m >= 50).length / marks.length * 100 : 0;
+
+  set("totalStudents", data.students.length);
+  set("totalCourses", data.courses);
+  set("totalRegs", data.registrations.length);
+  set("fees", "$" + data.outstandingFees.toFixed(2));
+  set("results", marks.length);
+  set("average", average.toFixed(2));
+  set("passRate", passRate.toFixed(1) + "%");
+
+  document.getElementById("students").replaceChildren(
+    ...data.students.slice(-5).reverse().map(s => {
+      const li = document.createElement("li");
+      const id = document.createElement("small");
+      id.textContent = s.id;
+      li.append(s.name, id);
+      return li;
+    })
+  );
+}
+
+document.getElementById("reset").addEventListener("click", () => {
+  data = structuredClone(demoData);
+  render();
+});
+
+set("date", new Date().toLocaleDateString("en-US",
+  { weekday: "short", month: "short", day: "numeric", year: "numeric" }));
+render();
+</script>
+</body>
+</html>

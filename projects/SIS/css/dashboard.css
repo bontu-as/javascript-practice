@@ -1,0 +1,26 @@
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: Arial, Helvetica, sans-serif; background: #f5f6f8; color: #222; padding: 24px; }
+header, .toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+h1 { font-size: 35px; }
+h1 span { margin: 0 10px 0 5px; }
+.subtitle { color: #777; font-size: 19px; margin-top: 4px; }
+.toolbar { margin: 36px 0 24px; }
+.toolbar h2 { font-size: 29px; }
+button { background: #e74c3c; color: #fff; border: 0; border-radius: 8px; padding: 13px 18px; font-size: 16px; cursor: pointer; }
+button:hover { background: #cf3e2f; }
+.card { background: #fff; border-radius: 14px; box-shadow: 0 4px 14px rgba(0,0,0,.06); }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+.stat { display: flex; align-items: center; gap: 26px; padding: 26px 36px; min-height: 115px; }
+.icon { font-size: 42px; }
+.stat p { color: #777; font-size: 16px; margin-bottom: 8px; }
+.stat strong { font-size: 30px; }
+.panels { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 30px; }
+.panel { padding: 26px; min-height: 288px; }
+.panel h3 { font-size: 23px; margin-bottom: 22px; }
+.panel ul { list-style: none; }
+.panel li { display: flex; justify-content: space-between; padding: 14px 0; font-size: 19px; border-bottom: 1px solid #eee; }
+#students li:last-child { border-bottom: 0; }
+#students small { font-size: 16px; }
+@media (max-width: 900px) { .stats { grid-template-columns: 1fr 1fr; } .panels { grid-template-columns: 1fr; } }
+@media (max-width: 500px) { .stats { grid-template-columns: 1fr; } }
