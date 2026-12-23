@@ -171,7 +171,7 @@ My goal is to become confident in JavaScript through consistent learning, proble
 
 ### Phase 1: JavaScript Fundamentals
 - [x] Variables and Data Types
-- [ ] Operators
+- [x] Operators
 - [ ] Conditional Statements
 - [ ] Switch Statements
 - [ ] Loops
